@@ -1,0 +1,270 @@
+/* Hero section */
+
+.hero {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  width: calc(100% - 64px);
+  height: calc(100vh - 64px);
+
+  margin: 32px auto;
+
+  overflow: hidden;
+  border-radius: 30px;
+
+  background-color: var(--color-primary, #103931);
+}
+
+/* Left content */
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  min-width: 0;
+  padding: 100px 60px 60px 76px;
+
+  color: #fff;
+}
+
+.title {
+  max-width: 520px;
+  margin: 0;
+
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -1.5px;
+}
+
+.title span {
+  display: block;
+  font-style: italic;
+}
+
+.description {
+  max-width: 450px;
+  margin: 24px 0 40px;
+
+  color: rgb(255 255 255 / 85%);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Get started button */
+
+.getStartedButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  min-width: 184px;
+  min-height: 58px;
+  padding: 0 28px;
+
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 30px;
+
+  color: #fff;
+  background-color: transparent;
+
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.getStartedButton:hover {
+  background-color: rgb(255 255 255 / 12%);
+  border-color: #fff;
+}
+
+/* Hero image */
+
+.heroImageWrapper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+.heroImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+  object-position: center;
+}
+
+/* Info Badge */
+
+.infoBadge {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 226px;
+  padding: 20px 24px;
+
+  border-radius: 20px;
+
+  background-color: #fff;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 10%);
+}
+
+.badgeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 54px;
+  height: 54px;
+
+  border-radius: 14px;
+
+  color: #fff;
+  background-color: var(--color-primary, #103931);
+}
+
+.badgeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.badgeDescription {
+  color: #8a8a89;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.badgeCount {
+  color: #11101c;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .heroContent {
+    padding: 100px 40px 50px;
+  }
+
+  .title {
+    font-size: clamp(34px, 4.5vw, 48px);
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .infoBadge {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+
+    width: calc(100% - 32px);
+    height: auto;
+    min-height: calc(100dvh - 32px);
+
+    margin: 16px auto;
+  }
+
+  .heroContent {
+    padding: 140px 32px 48px;
+  }
+
+  .title {
+    font-size: clamp(34px, 7vw, 48px);
+  }
+
+  .description {
+    margin: 24px 0 30px;
+  }
+
+  .heroImageWrapper {
+    min-height: 360px;
+  }
+
+  .infoBadge {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  .hero {
+    width: calc(100% - 20px);
+    min-height: calc(100dvh - 20px);
+
+    margin: 10px auto;
+    border-radius: 20px;
+  }
+
+  .heroContent {
+    padding: 130px 24px 40px;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .heroImageWrapper {
+    min-height: 300px;
+  }
+
+  .infoBadge {
+    right: 16px;
+    bottom: 16px;
+
+    min-width: auto;
+    padding: 14px 16px;
+  }
+
+  .badgeIcon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .badgeCount {
+    font-size: 19px;
+  }
+}

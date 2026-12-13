@@ -1,8 +1,16 @@
+import { BrowserRouter } from 'react-router-dom';
+
+import Header from '../components/Header/Header';
+import AppRouter from './router/AppRouter';
+
 function App() {
   return (
-    <main>
-      <h1>Nanny.Services</h1>
-    </main>
+    <BrowserRouter>
+      <Header />
+      <main>
+        <AppRouter />
+      </main>
+    </BrowserRouter>
   );
 }
 
