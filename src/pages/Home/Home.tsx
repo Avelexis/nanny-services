@@ -9,19 +9,16 @@ function Home() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroContent}>
-        <h1 className={styles.title}>
-          Make Life Easier for the Whole Family:
-          <span> Find Babysitters Online</span>
-        </h1>
-
-        <p className={styles.description}>
-          Find the perfect nanny for your family and enjoy more time for
-          yourself. Trusted professionals are ready to help you.
-        </p>
+        <div className={styles.heroText}>
+          <h1 className={styles.title}>Make Life Easier for the Family:</h1>
+          <p className={styles.description}>
+            Find Babysitters Online for All Occasions
+          </p>
+        </div>
 
         <Link to="/nannies" className={styles.getStartedButton}>
           Get started
-          <ArrowUpRight size={20} />
+          <ArrowUpRight className={styles.arrowIcon} />
         </Link>
       </div>
 
@@ -34,7 +31,7 @@ function Home() {
 
         <div className={styles.infoBadge}>
           <div className={styles.badgeIcon}>
-            <Check size={24} />
+            <Check className={styles.badgeSvgIcon} />
           </div>
 
           <div className={styles.badgeContent}>

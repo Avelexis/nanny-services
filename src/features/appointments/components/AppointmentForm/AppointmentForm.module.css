@@ -1,0 +1,149 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Nanny information */
+
+.nannyInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nannyAvatar {
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nannyDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nannyDetails span {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.nannyDetails strong {
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Form fields */
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid rgba(17, 16, 28, 0.1);
+  border-radius: 8px;
+  background-color: var(--color-white);
+
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: 12px;
+
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.input {
+  height: 44px;
+}
+
+.textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+/* Validation */
+
+.error {
+  color: #d93025;
+  font-size: 11px;
+}
+
+/* Submit button */
+
+.submitButton {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0;
+  padding: 0 20px;
+
+  border: none;
+  border-radius: 30px;
+  background-color: var(--color-primary);
+
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: background-color var(--transition);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 380px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

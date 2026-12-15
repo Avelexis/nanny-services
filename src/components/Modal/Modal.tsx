@@ -1,18 +1,20 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 import styles from './Modal.module.css';
+
+type ModalSize = 'login' | 'register' | 'appointment';
 
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
   title?: string;
+  size: ModalSize;
 }
 
-function Modal({ isOpen, onClose, children, title }: ModalProps) {
+function Modal({ isOpen, onClose, children, title, size }: ModalProps) {
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -20,7 +22,6 @@ function Modal({ isOpen, onClose, children, title }: ModalProps) {
     if (!isOpen) return;
 
     const previousActiveElement = document.activeElement;
-
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = 'hidden';
@@ -37,7 +38,6 @@ function Modal({ isOpen, onClose, children, title }: ModalProps) {
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-
       document.body.style.overflow = previousOverflow;
 
       if (previousActiveElement instanceof HTMLElement) {
@@ -57,7 +57,7 @@ function Modal({ isOpen, onClose, children, title }: ModalProps) {
   return createPortal(
     <div className={styles.backdrop} onMouseDown={handleBackdropClick}>
       <div
-        className={styles.modal}
+        className={`${styles.modal} ${styles[size]}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}

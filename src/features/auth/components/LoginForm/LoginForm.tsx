@@ -6,6 +6,8 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { loginSchema } from '../../schemas/authSchema.js';
 import { useAuthStore } from '../../store/authStore.js';
 
+import styles from './LoginForm.module.css';
+
 interface LoginFormValues {
   email: string;
   password: string;
@@ -39,59 +41,85 @@ function LoginForm() {
       reset();
     } catch (error) {
       console.error('Login failed:', error);
-
-      setSubmitError('Не вдалося увійти. Перевірте email та пароль.');
+      setSubmitError('Unable to log in. Please check your email and password.');
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <h2>Log In</h2>
+    <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+      <h2 className={styles.title}>Log In</h2>
 
-      <p>
+      <p className={styles.description}>
         Welcome back! Please enter your credentials to access your account and
         continue your babysitter search.
       </p>
 
-      <div>
-        <label htmlFor="login-email">Email</label>
+      <div className={styles.fields}>
+        <div className={styles.field}>
+          <label htmlFor="login-email" className={styles.visuallyHidden}>
+            Email
+          </label>
 
-        <input
-          id="login-email"
-          type="email"
-          autoComplete="email"
-          {...register('email')}
-        />
-
-        {errors.email && <p role="alert">{errors.email.message}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="login-password">Password</label>
-
-        <div>
           <input
-            id="login-password"
-            type={isPasswordVisible ? 'text' : 'password'}
-            autoComplete="current-password"
-            {...register('password')}
+            id="login-email"
+            type="email"
+            autoComplete="email"
+            placeholder="Email"
+            className={styles.input}
+            {...register('email')}
           />
 
-          <button
-            type="button"
-            onClick={() => setIsPasswordVisible((previous) => !previous)}
-            aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
-          >
-            {isPasswordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
-          </button>
+          {errors.email && (
+            <span className={styles.error} role="alert">
+              {errors.email.message}
+            </span>
+          )}
         </div>
 
-        {errors.password && <p role="alert">{errors.password.message}</p>}
+        <div className={styles.field}>
+          <label htmlFor="login-password" className={styles.visuallyHidden}>
+            Password
+          </label>
+
+          <div className={styles.passwordWrapper}>
+            <input
+              id="login-password"
+              type={isPasswordVisible ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder="Password"
+              className={styles.input}
+              {...register('password')}
+            />
+
+            <button
+              type="button"
+              className={styles.passwordToggle}
+              onClick={() => setIsPasswordVisible((previous) => !previous)}
+              aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+            >
+              {isPasswordVisible ? <Eye size={22} /> : <EyeOff size={22} />}
+            </button>
+          </div>
+
+          {errors.password && (
+            <span className={styles.error} role="alert">
+              {errors.password.message}
+            </span>
+          )}
+        </div>
       </div>
 
-      {submitError && <p role="alert">{submitError}</p>}
+      {submitError && (
+        <p className={styles.submitError} role="alert">
+          {submitError}
+        </p>
+      )}
 
-      <button type="submit" disabled={isAuthSubmitting}>
+      <button
+        type="submit"
+        className={styles.submitButton}
+        disabled={isAuthSubmitting}
+      >
         {isAuthSubmitting ? 'Logging in...' : 'Log In'}
       </button>
     </form>

@@ -46,16 +46,14 @@
 
 .navLink {
   position: relative;
-
   padding: 10px 0;
-
-  color: rgb(255 255 255 / 75%);
   text-decoration: none;
-
-  font-size: 14px;
-  font-weight: 400;
-
   transition: color 200ms ease;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fbfbfb;
 }
 
 .navLink:hover,
@@ -84,7 +82,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 /* Buttons */
@@ -99,7 +97,7 @@
   min-width: 100px;
   min-height: 42px;
 
-  padding: 0 20px;
+  padding: 14px 40px;
 
   border: 1px solid rgb(255 255 255 / 35%);
   border-radius: 30px;
@@ -125,14 +123,15 @@
 }
 
 .registerButton {
-  min-width: 134px;
+  min-width: 168px;
 
-  background-color: #0e6245;
+  background-color: #103931;
   border-color: #0e6245;
 }
 
 .registerButton:hover {
-  background-color: #147553;
+  background: rgba(16, 57, 49, 0.2);
+
   border-color: #147553;
 }
 
@@ -196,86 +195,4 @@
 .homeHeader .navLink:hover,
 .homeHeader .navLink.active {
   color: #fff;
-}
-
-/* Tablet */
-
-@media (max-width: 900px) {
-  .container {
-    padding: 0 24px;
-  }
-
-  .navigation {
-    gap: 24px;
-  }
-
-  .homeHeader .container {
-    padding: 0 32px;
-  }
-
-  .homeHeader .navigation {
-    margin-right: 20px;
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 700px) {
-  .container {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-
-    padding: 16px;
-  }
-
-  .logo {
-    width: 100%;
-    text-align: center;
-  }
-
-  .navigation {
-    justify-content: center;
-    gap: 24px;
-  }
-
-  .actions {
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .homeHeader {
-    top: 32px;
-    width: calc(100% - 32px);
-  }
-
-  .homeHeader .container {
-    min-height: auto;
-    padding: 16px;
-  }
-
-  .homeHeader .navigation {
-    margin: 0;
-  }
-}
-
-/* Small mobile */
-
-@media (max-width: 400px) {
-  .navigation {
-    gap: 16px;
-  }
-
-  .navLink {
-    font-size: 12px;
-  }
-
-  .loginButton,
-  .registerButton,
-  .logoutButton {
-    min-width: auto;
-    min-height: 38px;
-    padding: 0 14px;
-    font-size: 12px;
-  }
 }

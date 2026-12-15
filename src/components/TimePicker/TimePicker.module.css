@@ -1,0 +1,158 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Trigger */
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 44px;
+  padding: 12px;
+
+  border: 1px solid rgba(17, 16, 28, 0.1);
+  border-radius: 10px;
+  background-color: var(--color-white);
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  text-align: left;
+
+  transition: border-color var(--transition);
+}
+
+.trigger span {
+  color: var(--color-text-primary);
+}
+
+.trigger:hover {
+  border-color: var(--color-primary);
+}
+
+.trigger:focus-visible,
+.timeList:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.invalid {
+  border-color: #d93025;
+}
+
+/* Time picker */
+
+.picker {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 151px;
+  height: 180px;
+  padding: 12px 10px;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+  background-color: var(--color-white);
+
+  box-shadow: 0 8px 30px rgb(0 0 0 / 12%);
+}
+
+.picker h3 {
+  flex-shrink: 0;
+
+  margin: 0 0 8px;
+
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Time list */
+
+.timeList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  height: 132px;
+  overflow-y: auto;
+
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.timeList::-webkit-scrollbar {
+  display: none;
+}
+
+/* Time options */
+
+.option,
+.selected {
+  display: grid;
+  grid-template-columns: 1fr 16px 1fr;
+  align-items: center;
+
+  flex-shrink: 0;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  font-family: var(--font-family);
+  font-size: 15px;
+
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+
+.option {
+  color: #b7b7b7;
+  font-weight: 400;
+}
+
+.selected {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.option span:first-child,
+.selected span:first-child {
+  text-align: right;
+}
+
+.option span:last-child,
+.selected span:last-child {
+  text-align: left;
+}
+
+.separator {
+  text-align: center;
+}
+
+/* Error */
+
+.error {
+  display: block;
+  margin-top: 4px;
+
+  color: #d93025;
+  font-size: 11px;
+}

@@ -111,11 +111,19 @@ function Header() {
         </div>
       </header>
 
-      <Modal isOpen={loginModal.isOpen} onClose={loginModal.closeModal}>
+      <Modal
+        isOpen={loginModal.isOpen}
+        onClose={loginModal.closeModal}
+        size="login"
+      >
         <LoginForm />
       </Modal>
 
-      <Modal isOpen={registerModal.isOpen} onClose={registerModal.closeModal}>
+      <Modal
+        isOpen={registerModal.isOpen}
+        onClose={registerModal.closeModal}
+        size="register"
+      >
         <RegisterForm />
       </Modal>
     </>

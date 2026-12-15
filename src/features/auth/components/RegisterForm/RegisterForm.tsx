@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { registerSchema } from '../../schemas/authSchema.js';
 import { useAuthStore } from '../../store/authStore.js';
+
+import styles from './RegisterForm.module.css';
 
 interface RegisterFormValues {
   name: string;
@@ -13,6 +16,7 @@ interface RegisterFormValues {
 
 function RegisterForm() {
   const [submitError, setSubmitError] = useState('');
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const registerUser = useAuthStore((state) => state.register);
   const isAuthSubmitting = useAuthStore((state) => state.isAuthSubmitting);
@@ -41,51 +45,107 @@ function RegisterForm() {
       console.error('Registration failed:', error);
 
       setSubmitError(
-        'Не вдалося створити акаунт. Перевірте дані та спробуйте ще раз.',
+        'Unable to create an account. Please check your details and try again.',
       );
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <h2>Registration</h2>
+    <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+      <h2 className={styles.title}>Registration</h2>
 
-      <div>
-        <label htmlFor="register-name">Name</label>
-        <input
-          id="register-name"
-          type="text"
-          autoComplete="name"
-          {...register('name')}
-        />
-        {errors.name && <p role="alert">{errors.name.message}</p>}
+      <p className={styles.description}>
+        Thank you for your interest in our platform! In order to register, we
+        need some information. Please provide us with the following information.
+      </p>
+
+      <div className={styles.fields}>
+        <div className={styles.field}>
+          <label htmlFor="register-name" className={styles.visuallyHidden}>
+            Name
+          </label>
+
+          <input
+            id="register-name"
+            type="text"
+            autoComplete="name"
+            placeholder="Name"
+            className={styles.input}
+            {...register('name')}
+          />
+
+          {errors.name && (
+            <span className={styles.error} role="alert">
+              {errors.name.message}
+            </span>
+          )}
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="register-email" className={styles.visuallyHidden}>
+            Email
+          </label>
+
+          <input
+            id="register-email"
+            type="email"
+            autoComplete="email"
+            placeholder="Email"
+            className={styles.input}
+            {...register('email')}
+          />
+
+          {errors.email && (
+            <span className={styles.error} role="alert">
+              {errors.email.message}
+            </span>
+          )}
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="register-password" className={styles.visuallyHidden}>
+            Password
+          </label>
+
+          <div className={styles.passwordWrapper}>
+            <input
+              id="register-password"
+              type={isPasswordVisible ? 'text' : 'password'}
+              autoComplete="new-password"
+              placeholder="Password"
+              className={styles.input}
+              {...register('password')}
+            />
+
+            <button
+              type="button"
+              className={styles.passwordToggle}
+              onClick={() => setIsPasswordVisible((previous) => !previous)}
+              aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+            >
+              {isPasswordVisible ? <Eye size={22} /> : <EyeOff size={22} />}
+            </button>
+          </div>
+
+          {errors.password && (
+            <span className={styles.error} role="alert">
+              {errors.password.message}
+            </span>
+          )}
+        </div>
       </div>
 
-      <div>
-        <label htmlFor="register-email">Email</label>
-        <input
-          id="register-email"
-          type="email"
-          autoComplete="email"
-          {...register('email')}
-        />
-        {errors.email && <p role="alert">{errors.email.message}</p>}
-      </div>
+      {submitError && (
+        <p className={styles.submitError} role="alert">
+          {submitError}
+        </p>
+      )}
 
-      <div>
-        <label htmlFor="register-password">Password</label>
-        <input
-          id="register-password"
-          type="password"
-          autoComplete="new-password"
-          {...register('password')}
-        />
-        {errors.password && <p role="alert">{errors.password.message}</p>}
-      </div>
-
-      {submitError && <p role="alert">{submitError}</p>}
-
-      <button type="submit" disabled={isAuthSubmitting}>
+      <button
+        type="submit"
+        className={styles.submitButton}
+        disabled={isAuthSubmitting}
+      >
         {isAuthSubmitting ? 'Registering...' : 'Sign Up'}
       </button>
     </form>

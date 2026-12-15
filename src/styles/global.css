@@ -19,7 +19,7 @@ body {
   min-height: 100vh;
   margin: 0;
 
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family);
   color: var(--color-text-primary, #11101c);
   background-color: var(--color-background, #fbfbfb);
 
