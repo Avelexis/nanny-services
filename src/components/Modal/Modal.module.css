@@ -81,6 +81,12 @@
   transition: color 200ms ease;
 }
 
+.closeButton svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.5;
+}
+
 .closeButton:hover {
   color: var(--color-primary-hover);
 }

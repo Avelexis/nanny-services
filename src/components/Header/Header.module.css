@@ -146,15 +146,24 @@
 .userInfo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 
-  color: #fff;
-  font-size: 14px;
+  color: #fbfbfb;
+  font-size: 18px;
   font-weight: 500;
+  line-height: 1.11111;
+  letter-spacing: -0.01em;
+  margin-right: 24px;
 }
 
 .userInfo svg {
-  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  box-sizing: content-box;
+  color: #103931;
+  background-color: #ffffff;
+  border-radius: 12px;
 }
 
 /* Home Header */

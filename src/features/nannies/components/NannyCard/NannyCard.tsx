@@ -58,6 +58,8 @@ function NannyCard({ nanny }: NannyCardProps) {
             alt={nanny.name}
             className={styles.avatar}
           />
+
+          <span className={styles.onlineIndicator} aria-hidden="true" />
         </div>
 
         <div className={styles.content}>
@@ -140,8 +142,6 @@ function NannyCard({ nanny }: NannyCardProps) {
           {isExpanded && (
             <div className={styles.expandedContent}>
               <section className={styles.reviews}>
-                <h3>Reviews</h3>
-
                 {nanny.reviews.length > 0 ? (
                   <ul>
                     {nanny.reviews.map((review, index) => (
