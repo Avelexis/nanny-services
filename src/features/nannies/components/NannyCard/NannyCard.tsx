@@ -6,6 +6,8 @@ import type { AppointmentFormData } from '../../../../types/appointment.types';
 import { useModal } from '../../../../hooks/useModal';
 import { useAuth } from '../../../../hooks/useAuth';
 
+import { useFavoritesStore } from '../../../favorites/store/favoritesStore';
+
 import Modal from '../../../../components/Modal/Modal';
 import AppointmentForm from '../../../appointments/components/AppointmentForm/AppointmentForm';
 
@@ -19,12 +21,38 @@ interface NannyCardProps {
 
 function NannyCard({ nanny }: NannyCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isFavoriteSubmitting, setIsFavoriteSubmitting] = useState(false);
 
   const appointmentModal = useModal();
   const { user, isAuthenticated } = useAuth();
 
+  const favoriteIds = useFavoritesStore((state) => state.favoriteIds);
+  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+
+  const isFavorite = favoriteIds.includes(nanny.id);
+
   const handleToggleDetails = () => {
     setIsExpanded((prevState) => !prevState);
+  };
+
+  const handleToggleFavorite = async () => {
+    if (!isAuthenticated || !user) {
+      window.alert('Please log in to add nannies to your favorites.');
+      return;
+    }
+
+    if (isFavoriteSubmitting) return;
+
+    setIsFavoriteSubmitting(true);
+
+    try {
+      await toggleFavorite(user.uid, nanny.id);
+    } catch (error) {
+      console.error('Failed to toggle favorite:', error);
+      window.alert('Failed to update favorites. Please try again.');
+    } finally {
+      setIsFavoriteSubmitting(false);
+    }
   };
 
   const handleAppointmentSubmit = async (formData: AppointmentFormData) => {
@@ -90,11 +118,24 @@ function NannyCard({ nanny }: NannyCardProps) {
 
               <button
                 type="button"
-                className={styles.favoriteButton}
-                aria-label="Add to favorites"
+                className={`${styles.favoriteButton} ${
+                  isFavorite ? styles.favoriteActive : ''
+                }`}
+                onClick={handleToggleFavorite}
+                disabled={isFavoriteSubmitting}
+                aria-label={
+                  isFavorite ? 'Remove from favorites' : 'Add to favorites'
+                }
+                aria-pressed={isFavorite}
               >
                 <svg>
-                  <use href="/src/assets/nannies-icons.svg#icon-heart-outline" />
+                  <use
+                    href={
+                      isFavorite
+                        ? '/src/assets/nannies-icons.svg#icon-heart-filled'
+                        : '/src/assets/nannies-icons.svg#icon-heart-outline'
+                    }
+                  />
                 </svg>
               </button>
             </div>

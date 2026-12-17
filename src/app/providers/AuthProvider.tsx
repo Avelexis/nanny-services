@@ -5,6 +5,7 @@ import { subscribeToAuthChanges } from '../../services/firebase/auth.js';
 import { getUserProfile } from '../../services/firebase/database.js';
 
 import { useAuthStore } from '../../features/auth/store/authStore.js';
+import { useFavoritesStore } from '../../features/favorites/store/favoritesStore.js';
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -13,6 +14,10 @@ interface AuthProviderProps {
 function AuthProvider({ children }: AuthProviderProps) {
   const setUser = useAuthStore((state) => state.setUser);
   const setAuthLoading = useAuthStore((state) => state.setAuthLoading);
+
+  const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
+
+  const clearFavorites = useFavoritesStore((state) => state.clearFavorites);
 
   useEffect(() => {
     let isMounted = true;
@@ -23,9 +28,9 @@ function AuthProvider({ children }: AuthProviderProps) {
           if (!firebaseUser) {
             if (isMounted) {
               setUser(null);
+              clearFavorites();
               setAuthLoading(false);
             }
-
             return;
           }
 
@@ -36,6 +41,7 @@ function AuthProvider({ children }: AuthProviderProps) {
 
             if (!profile) {
               setUser(null);
+              clearFavorites();
               setAuthLoading(false);
               return;
             }
@@ -46,11 +52,18 @@ function AuthProvider({ children }: AuthProviderProps) {
               email: profile.email,
               createdAt: profile.createdAt,
             });
+
+            // Очищаємо попередній список перед завантаженням нового.
+            clearFavorites();
+
+            // Завантажуємо обраних нянь поточного користувача.
+            await fetchFavorites(firebaseUser.uid);
           } catch (error) {
             console.error('Failed to synchronize user profile:', error);
 
             if (isMounted) {
               setUser(null);
+              clearFavorites();
             }
           } finally {
             if (isMounted) {
@@ -67,7 +80,7 @@ function AuthProvider({ children }: AuthProviderProps) {
       isMounted = false;
       unsubscribe();
     };
-  }, [setUser, setAuthLoading]);
+  }, [setUser, setAuthLoading, fetchFavorites, clearFavorites]);
 
   return children;
 }
