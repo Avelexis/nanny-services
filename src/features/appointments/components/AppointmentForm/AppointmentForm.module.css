@@ -1,15 +1,16 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
   width: 100%;
 }
 
 .description {
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.25;
+  color: rgba(17, 16, 28, 0.5);
+  font-size: 16px;
+  margin-bottom: 40px;
 }
 
 /* Nanny information */
@@ -17,15 +18,16 @@
 .nannyInfo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  margin-bottom: 40px;
 }
 
 .nannyAvatar {
   display: block;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
   object-fit: cover;
 }
 
@@ -37,13 +39,16 @@
 
 .nannyDetails span {
   color: var(--color-text-secondary);
-  font-size: 11px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.33333;
 }
 
 .nannyDetails strong {
   color: var(--color-text-primary);
-  font-size: 13px;
   font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 /* Form fields */
@@ -51,13 +56,13 @@
 .fields {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 8px;
 }
 
 .field {
@@ -71,15 +76,17 @@
 .textarea {
   width: 100%;
   min-width: 0;
-  padding: 12px;
+  padding: 16px 18px;
 
   border: 1px solid rgba(17, 16, 28, 0.1);
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: var(--color-white);
 
   color: var(--color-text-primary);
   font-family: var(--font-family);
-  font-size: 12px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
 
   outline: none;
   transition: border-color var(--transition);
@@ -90,8 +97,19 @@
 }
 
 .textarea {
-  min-height: 80px;
-  resize: vertical;
+  min-height: 116px;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  margin-bottom: 40px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #11101c;
+}
+
+.textarea::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
 }
 
 .input:focus,
@@ -118,14 +136,16 @@
   width: 100%;
   min-height: 48px;
   margin-top: 0;
-  padding: 0 20px;
+  padding: 0 16px;
 
   border: none;
   border-radius: 30px;
   background-color: var(--color-primary);
 
   color: var(--color-white);
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   font-weight: 500;
 
   transition: background-color var(--transition);
@@ -138,12 +158,4 @@
 .submitButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-/* Responsive */
-
-@media (max-width: 380px) {
-  .row {
-    grid-template-columns: 1fr;
-  }
 }

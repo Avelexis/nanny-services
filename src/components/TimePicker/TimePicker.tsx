@@ -46,14 +46,14 @@ function TimePicker({ value, onChange, error }: TimePickerProps) {
   useEffect(() => {
     if (!isOpen || !listRef.current) return;
 
-    const activeOption = listRef.current.querySelector(
+    const list = listRef.current;
+    const activeOption = list.querySelector<HTMLButtonElement>(
       `[data-time="${selectedTime}"]`,
     );
 
-    activeOption?.scrollIntoView({
-      block: 'center',
-      behavior: 'instant',
-    });
+    if (!activeOption) return;
+
+    list.scrollTop = activeOption.offsetTop - list.offsetTop - 24;
   }, [isOpen, selectedTime]);
 
   const selectTimeByIndex = (index: number) => {

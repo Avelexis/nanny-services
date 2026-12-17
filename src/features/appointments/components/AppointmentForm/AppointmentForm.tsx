@@ -50,7 +50,7 @@ function AppointmentForm({
         <img src={nannyAvatar} alt={nannyName} className={styles.nannyAvatar} />
 
         <div className={styles.nannyDetails}>
-          <span>Nanny</span>
+          <span>Your nanny</span>
           <strong>{nannyName}</strong>
         </div>
       </div>
