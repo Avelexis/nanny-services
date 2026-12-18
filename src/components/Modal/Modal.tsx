@@ -16,6 +16,7 @@ interface ModalProps {
 
 function Modal({ isOpen, onClose, children, title, size }: ModalProps) {
   const titleId = useId();
+  const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -31,6 +32,33 @@ function Modal({ isOpen, onClose, children, title, size }: ModalProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])',
+      );
+      const firstElement = focusableElements?.[0];
+      const lastElement = focusableElements?.[focusableElements.length - 1];
+
+      if (!firstElement || !lastElement) {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === lastElement ||
+          !modalRef.current?.contains(document.activeElement))
+      ) {
+        event.preventDefault();
+        firstElement.focus();
       }
     };
 
@@ -57,6 +85,7 @@ function Modal({ isOpen, onClose, children, title, size }: ModalProps) {
   return createPortal(
     <div className={styles.backdrop} onMouseDown={handleBackdropClick}>
       <div
+        ref={modalRef}
         className={`${styles.modal} ${styles[size]}`}
         role="dialog"
         aria-modal="true"

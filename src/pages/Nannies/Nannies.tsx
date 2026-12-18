@@ -34,7 +34,7 @@ function Nannies() {
   };
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div className={styles.container}>
         <div className={styles.filtersWrapper}>
           <NannyFilters value={sortOption} onChange={setSortOption} />
@@ -68,7 +68,7 @@ function Nannies() {
           </button>
         )}
       </div>
-    </main>
+    </div>
   );
 }
 

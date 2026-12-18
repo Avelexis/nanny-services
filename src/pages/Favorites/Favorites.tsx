@@ -70,26 +70,26 @@ function Favorites() {
 
   if (isLoading || isFavoritesLoading) {
     return (
-      <main className={styles.page}>
+      <div className={styles.page}>
         <div className={styles.container}>
           <p className={styles.message}>Loading favorites...</p>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (error) {
     return (
-      <main className={styles.page}>
+      <div className={styles.page}>
         <div className={styles.container}>
           <p className={styles.error}>{error}</p>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div className={styles.container}>
         <div className={styles.filtersWrapper}>
           <NannyFilters value={sortOption} onChange={setSortOption} />
@@ -113,7 +113,7 @@ function Favorites() {
           </ul>
         )}
       </div>
-    </main>
+    </div>
   );
 }
 

@@ -138,10 +138,13 @@ function NannyFilters({ value, onChange }: NannyFiltersProps) {
 
   return (
     <div className={styles.filters} ref={dropdownRef}>
-      <span className={styles.label}>Filters</span>
+      <label className={styles.label} htmlFor="nanny-sort-trigger">
+        Filters
+      </label>
 
       <div className={styles.dropdown}>
         <button
+          id="nanny-sort-trigger"
           ref={triggerRef}
           type="button"
           className={`${styles.trigger} ${isOpen ? styles.triggerOpen : ''}`}
@@ -162,6 +165,7 @@ function NannyFilters({ value, onChange }: NannyFiltersProps) {
           <ChevronDown
             size={20}
             className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+            aria-hidden="true"
           />
         </button>
 

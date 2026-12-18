@@ -99,14 +99,14 @@ function NannyCard({ nanny }: NannyCardProps) {
 
             <div className={styles.meta}>
               <span className={styles.location}>
-                <svg>
+                <svg aria-hidden="true">
                   <use href="/src/assets/nannies-icons.svg#icon-location" />
                 </svg>
                 {nanny.location}
               </span>
 
               <span className={styles.rating}>
-                <svg>
+                <svg aria-hidden="true">
                   <use href="/src/assets/nannies-icons.svg#icon-star" />
                 </svg>
                 {nanny.rating}
@@ -128,7 +128,7 @@ function NannyCard({ nanny }: NannyCardProps) {
                 }
                 aria-pressed={isFavorite}
               >
-                <svg>
+                <svg aria-hidden="true">
                   <use
                     href={
                       isFavorite
@@ -196,7 +196,7 @@ function NannyCard({ nanny }: NannyCardProps) {
                             <strong>{review.reviewer}</strong>
 
                             <span className={styles.reviewRating}>
-                              <svg>
+                              <svg aria-hidden="true">
                                 <use href="/src/assets/nannies-icons.svg#icon-star" />
                               </svg>
                               {review.rating.toFixed(1)}
