@@ -1,97 +1,138 @@
+<div align="center">
+
 # Nanny.Services
 
-## Project Overview
+### Find trusted childcare support for your family
 
-Nanny.Services is a web application for finding babysitters. Visitors can browse nanny profiles, review experience and ratings, and registered users can save favorites and request appointments.
+Browse nanny profiles, compare experience, save favorites, and send appointment requests.
 
-## Demo
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Realtime%20Database-ffca28?logo=firebase&logoColor=111)](https://firebase.google.com/)
 
-No deployed demo URL is configured in the project.
+</div>
 
-## Design
+---
 
-No Figma link is configured in the project.
+## Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Demo and design](#demo-and-design)
+- [Technology stack](#technology-stack)
+- [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Available scripts](#available-scripts)
+- [Project structure](#project-structure)
+- [Technical assignment](#technical-assignment)
+
+## Overview
+
+Nanny.Services is a childcare discovery web application. Visitors can explore nanny profiles and reviews. Registered users can save profiles to Favorites and submit an appointment request.
+
+The app is built with React and TypeScript, with Firebase Authentication and Realtime Database providing its backend services.
 
 ## Features
 
-- User registration, login, and logout with Firebase Authentication
-- Nannies catalog backed by Firebase Realtime Database
-- Sorting by name, hourly price, and popularity
-- Favorites for authenticated users
-- Nanny profile details and reviews
-- Appointment request form
-- Responsive Home, Nannies, and Favorites layouts
+- **Account access** — register, log in, and log out using Firebase Authentication.
+- **Nanny catalog** — browse profiles with location, experience, hourly rate, rating, and reviews.
+- **Sorting and filtering** — sort alphabetically, by rating, or show nannies above or below the `$10` hourly rate threshold.
+- **Favorites** — authenticated users can save and remove nanny profiles.
+- **Appointment requests** — submit contact details and a preferred meeting time for a nanny.
+- **Responsive pages** — layouts for Home, Nannies, and Favorites adapt to mobile, tablet, and desktop screens.
 
-## Technologies
+## Demo and design
 
-- React 19 and TypeScript
-- JavaScript for selected Firebase and authentication modules
-- Vite
-- React Router
-- Firebase Authentication and Realtime Database
-- Zustand
-- React Hook Form and Yup
-- CSS Modules
-- Lucide React
-- React Hot Toast
-- modern-normalize
-- Inter via Fontsource
+- **Live demo:** No deployed URL is currently listed in the project.
+- **Figma:** No design link is currently listed in the project.
+- **Repository:** [github.com/Avelexis/nanny-services](https://github.com/Avelexis/nanny-services)
 
-## Project Structure
+## Technology stack
 
-```text
-src/
-  app/          Application entry, providers, and routing
-  components/   Shared header, modal, and time picker
-  features/     Authentication, nannies, favorites, and appointments
-  hooks/        Shared React hooks
-  pages/        Home, Nannies, and Favorites pages
-  services/     Firebase integration
-  styles/       Global styles and design variables
-  types/        Domain types
-  utils/        Shared helpers and constants
-public/         Static public assets
-```
+| Area | Technologies |
+| --- | --- |
+| UI | React 19, TypeScript, JavaScript |
+| Build and development | Vite 8 |
+| Routing | React Router |
+| Backend services | Firebase Authentication, Firebase Realtime Database |
+| State management | Zustand |
+| Forms and validation | React Hook Form, Yup, `@hookform/resolvers` |
+| Styling | CSS Modules, modern-normalize |
+| UI utilities | Lucide React, React Hot Toast, Inter via Fontsource |
 
-## Installation
+## Getting started
 
-Requires Node.js and npm.
+### Requirements
+
+- Node.js
+- npm
+- A Firebase project with Authentication and Realtime Database configured
+
+### Install
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Avelexis/nanny-services.git
 cd nanny-services
 npm install
 ```
 
-Create a local `.env` file using `.env.example` and provide the Firebase configuration for your project. Do not commit credentials.
+### Configure Firebase
 
-## Environment Variables
+Copy `.env.example` to `.env` and add your Firebase web app configuration. The application checks that all required variables are present at startup. Keep private credentials out of version control.
 
-The Vite client reads these variables:
-
-| Variable | Purpose |
-| --- | --- |
-| `VITE_FIREBASE_API_KEY` | Firebase web API key |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Authentication domain |
-| `VITE_FIREBASE_DATABASE_URL` | Realtime Database URL |
-| `VITE_FIREBASE_PROJECT_ID` | Firebase project identifier |
-| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket setting |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender identifier |
-| `VITE_FIREBASE_APP_ID` | Firebase application identifier |
-
-## Development
+### Start the development server
 
 ```bash
 npm run dev
 ```
 
-## Production Build
+Vite prints the local development URL in the terminal.
 
-```bash
-npm run build
-npm run preview
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `VITE_FIREBASE_API_KEY` | Firebase web API key |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Authentication domain |
+| `VITE_FIREBASE_DATABASE_URL` | Realtime Database URL |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project ID |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket setting |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender ID |
+| `VITE_FIREBASE_APP_ID` | Firebase web app ID |
+
+Use the values from your own Firebase project. No keys or credentials are included in this README.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check the project and create a production build |
+| `npm run preview` | Preview the production build locally |
+
+## Project structure
+
+```text
+public/                       Static files, including the favicon
+src/
+├── app/                      App shell, auth provider, and route definitions
+├── components/               Shared Header, Modal, and TimePicker
+├── features/
+│   ├── appointments/         Appointment form, validation, and database service
+│   ├── auth/                 Authentication forms, service, and state
+│   ├── favorites/            Favorites service and state
+│   └── nannies/              Catalog, profile card, sorting, and data service
+├── hooks/                    Shared React hooks
+├── pages/                    Home, Nannies, and Favorites
+├── services/firebase/        Firebase initialization and service helpers
+├── styles/                   Global styles and design variables
+├── types/                    Application data types
+└── utils/                    Shared helpers and constants
 ```
 
-## Technical Assignment
+## Technical assignment
 
-The application implements a nanny discovery flow with authentication, catalog sorting, saved favorites, profile reviews, and appointment requests. Responsive styles support mobile and tablet widths while preserving the existing desktop rules at 1440px and above.
+The project implements a nanny discovery flow with account registration and login, a sortable nanny catalog, saved favorites for authenticated users, profile reviews, and appointment requests. Responsive layouts support the project's mobile, tablet, and desktop breakpoints.
+
