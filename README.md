@@ -1,75 +1,97 @@
-# React + TypeScript + Vite
+# Nanny.Services
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+Nanny.Services is a web application for finding babysitters. Visitors can browse nanny profiles, review experience and ratings, and registered users can save favorites and request appointments.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Demo
 
-## React Compiler
+No deployed demo URL is configured in the project.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Design
 
-## Expanding the ESLint configuration
+No Figma link is configured in the project.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- User registration, login, and logout with Firebase Authentication
+- Nannies catalog backed by Firebase Realtime Database
+- Sorting by name, hourly price, and popularity
+- Favorites for authenticated users
+- Nanny profile details and reviews
+- Appointment request form
+- Responsive Home, Nannies, and Favorites layouts
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technologies
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 19 and TypeScript
+- JavaScript for selected Firebase and authentication modules
+- Vite
+- React Router
+- Firebase Authentication and Realtime Database
+- Zustand
+- React Hook Form and Yup
+- CSS Modules
+- Lucide React
+- React Hot Toast
+- modern-normalize
+- Inter via Fontsource
 
+## Project Structure
+
+```text
+src/
+  app/          Application entry, providers, and routing
+  components/   Shared header, modal, and time picker
+  features/     Authentication, nannies, favorites, and appointments
+  hooks/        Shared React hooks
+  pages/        Home, Nannies, and Favorites pages
+  services/     Firebase integration
+  styles/       Global styles and design variables
+  types/        Domain types
+  utils/        Shared helpers and constants
+public/         Static public assets
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Installation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Requires Node.js and npm.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone <repository-url>
+cd nanny-services
+npm install
 ```
+
+Create a local `.env` file using `.env.example` and provide the Firebase configuration for your project. Do not commit credentials.
+
+## Environment Variables
+
+The Vite client reads these variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_FIREBASE_API_KEY` | Firebase web API key |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Authentication domain |
+| `VITE_FIREBASE_DATABASE_URL` | Realtime Database URL |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project identifier |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket setting |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender identifier |
+| `VITE_FIREBASE_APP_ID` | Firebase application identifier |
+
+## Development
+
+```bash
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Technical Assignment
+
+The application implements a nanny discovery flow with authentication, catalog sorting, saved favorites, profile reviews, and appointment requests. Responsive styles support mobile and tablet widths while preserving the existing desktop rules at 1440px and above.

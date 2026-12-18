@@ -4,7 +4,6 @@ import { database } from '../../../services/firebase/firebase.js';
 
 import type { Nanny } from '../../../types/nanny.types';
 
-// Отримати обмежену кількість нянь для сторінки Nannies
 export const getNannies = async (limit = 3): Promise<Nanny[]> => {
   const nanniesRef = ref(database, 'nannies');
 
@@ -24,7 +23,6 @@ export const getNannies = async (limit = 3): Promise<Nanny[]> => {
   }));
 };
 
-// Отримати всіх нянь для сторінки Favorites
 export const getAllNannies = async (): Promise<Nanny[]> => {
   const nanniesRef = ref(database, 'nannies');
 

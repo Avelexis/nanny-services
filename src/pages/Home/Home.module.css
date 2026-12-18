@@ -1,4 +1,4 @@
-/* Hero section */
+
 
 .hero {
   position: relative;
@@ -17,7 +17,7 @@
   background-color: var(--color-primary, #103931);
 }
 
-/* Left content */
+
 
 .heroContent {
   position: relative;
@@ -63,7 +63,7 @@
   color: #fbfbfb;
 }
 
-/* Get started button */
+
 
 .getStartedButton {
   display: inline-flex;
@@ -105,7 +105,7 @@
   color: #fbfbfb;
 }
 
-/* Hero image */
+
 
 .heroImageWrapper {
   position: relative;
@@ -127,7 +127,7 @@
   object-position: center;
 }
 
-/* Info Badge */
+
 
 .infoBadge {
   position: absolute;
@@ -187,3 +187,7 @@
   font-size: 24px;
   color: #11101c;
 }
+@media (max-width: 1439px) { .hero { width: calc(100% - 48px); min-height: 560px; height: calc(100vh - 48px); margin: 24px auto; } .heroContent { padding-left: clamp(32px, 6vw, 80px); padding-right: 20px; } .title { font-size: clamp(46px, 5vw, 64px); } .description { max-height: none; font-size: clamp(20px, 2.2vw, 28px); } .infoBadge { right: 24px; bottom: 24px; padding: 24px; } }
+@media (max-width: 767.98px) { .hero { display: flex; flex-direction: column; width: calc(100% - 32px); min-height: 0; height: auto; margin: 16px auto; border-radius: 24px; } .heroContent { min-height: 390px; padding: 124px 24px 32px; } .title { max-height: none; margin-bottom: 20px; font-size: clamp(40px, 10vw, 56px); line-height: 1.02; } .description { margin-bottom: 28px; font-size: clamp(18px, 4.8vw, 24px); line-height: 1.25; } .getStartedButton { min-width: 0; min-height: 52px; height: auto; padding: 14px 24px; } .heroImageWrapper { min-height: 300px; height: min(72vw, 420px); } .heroImage { object-fit: cover; } .infoBadge { right: 16px; bottom: 16px; min-width: 0; gap: 12px; padding: 16px; border-radius: 16px; } .badgeIcon { width: 44px; height: 44px; } .badgeDescription { white-space: normal; } .badgeCount { font-size: 20px; } }
+@media (max-width: 379px) { .heroContent { padding-inline: 18px; } .title { font-size: 38px; } .infoBadge { right: 10px; bottom: 10px; padding: 12px; } }
+

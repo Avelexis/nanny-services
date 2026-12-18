@@ -21,7 +21,7 @@
   padding: 0 32px;
 }
 
-/* Logo */
+
 
 .logo {
   flex-shrink: 0;
@@ -36,7 +36,7 @@
   white-space: nowrap;
 }
 
-/* Navigation */
+
 
 .navigation {
   display: flex;
@@ -77,7 +77,7 @@
   transform: translateX(-50%);
 }
 
-/* Actions */
+
 
 .actions {
   display: flex;
@@ -85,7 +85,7 @@
   gap: 8px;
 }
 
-/* Buttons */
+
 
 .loginButton,
 .registerButton,
@@ -141,7 +141,7 @@
   transform: scale(0.97);
 }
 
-/* Authenticated user */
+
 
 .userInfo {
   display: flex;
@@ -166,7 +166,7 @@
   border-radius: 12px;
 }
 
-/* Home Header */
+
 
 .homeHeader {
   position: absolute;
@@ -205,3 +205,33 @@
 .homeHeader .navLink.active {
   color: #fff;
 }
+@media (max-width: 1439px) { .container { padding-inline: 24px; } .homeHeader .container { padding-inline: clamp(24px, 5vw, 72px); } .homeHeader .navigation { margin-right: clamp(24px, 5vw, 72px); } }
+@media (max-width: 767.98px) {
+  .container { flex-wrap: wrap; flex-direction: row; gap: 8px 12px; min-height: 0; padding: 14px 20px; }
+  .logo { flex: 0 0 auto; font-size: 18px; }
+  .navigation { order: 3; width: 100%; justify-content: center; gap: clamp(20px, 8vw, 40px); }
+  .actions { flex: 0 1 auto; min-width: 0; margin-left: auto; gap: 6px; }
+  .loginButton, .registerButton, .logoutButton { min-width: 0; min-height: 40px; padding: 9px 10px; font-size: 12px; }
+  .userInfo { min-width: 0; gap: 6px; margin-right: 0; font-size: 13px; }
+  .userInfo svg { flex: 0 0 auto; width: 20px; height: 20px; padding: 6px; }
+  .userInfo span { display: block; min-width: 0; max-width: clamp(36px, 12vw, 92px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .homeHeader { top: 16px; width: calc(100% - 32px); }
+  .homeHeader .container { gap: 8px; padding: 12px 24px; }
+  .homeHeader .navigation { order: 3; margin: 0; }
+}
+@media (max-width: 379px) {
+  .container { padding-inline: 16px; }
+  .actions, .userInfo { gap: 4px; }
+  .userInfo span { max-width: clamp(36px, 12vw, 92px); }
+  .loginButton, .registerButton, .logoutButton { padding-right: 6px; padding-left: 6px; }
+  .homeHeader .container { padding-inline: 12px; }
+}
+@media (min-width: 768px) and (max-width: 1439px) {
+  .container { flex-wrap: wrap; gap: 8px 24px; padding-block: 12px; }
+  .navigation { order: 3; width: 100%; justify-content: center; }
+  .actions { margin-left: auto; }
+  .homeHeader { top: 16px; }
+  .homeHeader .container { min-height: 0; padding: 12px clamp(32px, 6vw, 80px); }
+  .homeHeader .navigation { margin: 0; }
+}
+

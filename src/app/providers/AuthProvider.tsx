@@ -53,10 +53,8 @@ function AuthProvider({ children }: AuthProviderProps) {
               createdAt: profile.createdAt,
             });
 
-            // Очищаємо попередній список перед завантаженням нового.
             clearFavorites();
 
-            // Завантажуємо обраних нянь поточного користувача.
             await fetchFavorites(firebaseUser.uid);
           } catch (error) {
             console.error('Failed to synchronize user profile:', error);

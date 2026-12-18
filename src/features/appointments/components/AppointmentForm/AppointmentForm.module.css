@@ -13,8 +13,6 @@
   margin-bottom: 40px;
 }
 
-/* Nanny information */
-
 .nannyInfo {
   display: flex;
   align-items: center;
@@ -50,8 +48,6 @@
   font-size: 16px;
   line-height: 1.5;
 }
-
-/* Form fields */
 
 .fields {
   display: flex;
@@ -100,7 +96,7 @@
   min-height: 116px;
   resize: none;
   overflow-y: auto;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
   margin-bottom: 40px;
   font-weight: 400;
   font-size: 16px;
@@ -109,7 +105,7 @@
 }
 
 .textarea::-webkit-scrollbar {
-  display: none; /* Chrome, Edge, Safari */
+  display: none;
 }
 
 .input:focus,
@@ -123,14 +119,10 @@
   opacity: 0.8;
 }
 
-/* Validation */
-
 .error {
   color: #d93025;
   font-size: 11px;
 }
-
-/* Submit button */
 
 .submitButton {
   width: 100%;
@@ -158,4 +150,18 @@
 .submitButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+@media (max-width: 768px) {
+  .description {
+    margin-bottom: 24px;
+  }
+  .nannyInfo {
+    margin-bottom: 24px;
+  }
+  .textarea {
+    margin-bottom: 24px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
 }

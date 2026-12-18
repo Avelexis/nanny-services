@@ -10,7 +10,7 @@
   background-color: var(--color-white);
 }
 
-/* Avatar */
+
 
 .avatarWrapper {
   position: relative;
@@ -34,7 +34,7 @@
   border-radius: 15px;
 }
 
-/* Online indicator */
+
 
 .onlineIndicator {
   position: absolute;
@@ -50,7 +50,7 @@
   background-color: #38cd3e;
 }
 
-/* Content */
+
 
 .content {
   flex: 1;
@@ -83,7 +83,7 @@
   line-height: 1;
 }
 
-/* Meta information */
+
 
 .meta {
   display: flex;
@@ -120,7 +120,7 @@
   font-weight: 500;
 }
 
-/* Favorite button */
+
 
 .favoriteButton {
   display: flex;
@@ -144,7 +144,7 @@
   height: 26px;
 }
 
-/* Details */
+
 
 .details {
   display: flex;
@@ -175,7 +175,7 @@
   color: var(--color-text-secondary);
 }
 
-/* About */
+
 
 .about {
   margin-bottom: 14px;
@@ -186,7 +186,7 @@
   line-height: 1.25;
 }
 
-/* Read more */
+
 
 .readMoreButton {
   padding: 0;
@@ -209,13 +209,13 @@
   color: var(--color-primary-hover);
 }
 
-/* Expanded content */
+
 
 .expandedContent {
   margin-top: 24px;
 }
 
-/* Reviews */
+
 
 .reviews {
   margin-top: 0;
@@ -301,7 +301,7 @@
   color: rgba(17, 16, 28, 0.5);
 }
 
-/* Appointment button */
+
 
 .appointmentButton {
   display: block;
@@ -326,3 +326,18 @@
 .appointmentButton:hover {
   background-color: var(--color-primary-hover);
 }
+@media (max-width: 1439px) { .card { gap: 20px; } .header { flex-wrap: wrap; } .meta { flex-wrap: wrap; white-space: normal; } }
+@media (max-width: 767.98px) {
+  .card { position: relative; flex-direction: column; gap: 16px; padding: 18px; border-radius: 20px; }
+  .avatarWrapper { width: 96px; height: 96px; padding: 9px; border-radius: 24px; }
+  .content { width: 100%; }
+  .header { gap: 12px; margin-bottom: 18px; }
+  .name { font-size: 22px; }
+  .meta { gap: 8px 14px; font-size: 14px; }
+  .favoriteButton { position: absolute; top: 24px; right: 24px; z-index: 1; width: 44px; height: 44px; }
+  .details { gap: 6px; margin-bottom: 18px; }
+  .details p { padding: 7px 12px; font-size: 14px; }
+  .about, .reviewComment, .reviews > p { font-size: 15px; line-height: 1.4; }
+  .appointmentButton { margin-top: 28px; }
+}
+@media (max-width: 379px) { .card { padding: 14px; } .header { flex-direction: column; } .meta { gap: 8px; } .favoriteButton { top: 18px; right: 18px; } }

@@ -6,7 +6,6 @@ const getFavoritesRef = (uid: string) => {
   return ref(database, `users/${uid}/favorites`);
 };
 
-// Отримати ID усіх обраних нянь
 export const getFavorites = async (uid: string): Promise<string[]> => {
   const snapshot = await get(getFavoritesRef(uid));
 
@@ -17,7 +16,6 @@ export const getFavorites = async (uid: string): Promise<string[]> => {
   return Object.keys(snapshot.val());
 };
 
-// Додати няню до обраного
 export const addFavorite = async (
   uid: string,
   nannyId: string,
@@ -27,7 +25,6 @@ export const addFavorite = async (
   await set(favoriteRef, true);
 };
 
-// Видалити няню з обраного
 export const removeFavorite = async (
   uid: string,
   nannyId: string,
